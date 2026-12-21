@@ -1,13 +1,8 @@
 export const site = {
-  name: "Snowy Bagel",
-  url: "https://www.snowybagel.com",
-  tagline: "Small apps for real life.",
+  name: "Buttonwell",
+  tagline: "A very chalant little app studio.",
   description:
-    "Snowy Bagel is a tiny app studio making small, kind software for real life. Currently baking Boop and Spoonful.",
-  intro:
-    "The low-energy days, the phones left on silent, the things that are easy to forget. We make software that's gentle about all of it.",
-  about:
-    "Snowy Bagel is one person — Gabby Welson — building a few apps carefully instead of a lot of apps quickly. No growth hacks, no dark patterns, no streaks to guilt you.",
+    "Buttonwell is Gabby Welson’s independent app studio, home to Boop and Spoonful.",
   founder: { name: "Gabby Welson", href: "https://welson.net" },
 };
 
@@ -19,10 +14,7 @@ export const projects = [
     description:
       "One tap gets the attention of someone who's said you can have it — even when their notifications are off. No chat, no feed. Just “hey, look at your phone.”",
     platforms: "iPhone, iPad & Apple Watch",
-    status: "In the oven",
-    statusNote: "Private beta soon",
-    href: "https://getbooped.app/" as string | null,
-    linkLabel: "getbooped.app" as string | null,
+    href: "https://getbooped.app/",
   },
   {
     slug: "spoonful",
@@ -31,10 +23,7 @@ export const projects = [
     description:
       "A household task manager for days when energy varies. It keeps essential care visible, makes room for “not today,” and counts planning as work too.",
     platforms: "Web now, iOS to come",
-    status: "Fresh out",
-    statusNote: "Early access",
-    href: "https://spoonful.online" as string | null,
-    linkLabel: "spoonful.online" as string | null,
+    href: "https://spoonful.online",
   },
 ];
 

@@ -1,43 +1,83 @@
 ---
-// The Snowy Bagel mark: a bagel ring whose "seeds" are a dusting of snow.
-interface Props {
-  size?: number | string;
-  class?: string;
-  title?: string;
-}
-const { size = 32, class: className, title } = Astro.props;
-
-// [x, y, rotation] — seeds sit on the upper half of the ring, like settled snow.
-const seeds = [
-  [50, 15, 0],
-  [33, 20, -32],
-  [67, 20, 32],
-  [21, 33, -58],
-  [79, 33, 58],
-  [42, 27, 20],
-  [58, 27, -20],
-  [15, 48, -84],
-  [85, 48, 84],
-  [28, 44, -40],
-  [72, 44, 40],
-];
+import { site } from "../data/site";
 ---
 
-<svg
-  class={className}
-  width={size}
-  height={size}
-  viewBox="0 0 100 100"
-  role={title ? "img" : undefined}
-  aria-hidden={title ? undefined : "true"}
-  aria-label={title}
->
-  <circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="30"></circle>
-  <g fill="var(--mark-seed, #fff)">
-    {
-      seeds.map(([x, y, r]) => (
-        <ellipse cx={x} cy={y} rx="3.1" ry="1.5" transform={`rotate(${r} ${x} ${y})`} />
-      ))
+<h1>
+  <span>{site.name}</span>
+  <svg viewBox="0 0 590 184" aria-hidden="true">
+    <defs>
+      <filter id="cut-edge" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="t" seed="26" />
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="2.7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+    <path fill="var(--lilac)" fill-rule="evenodd" d="M2 35Q27 24 54 19L74 18C123 18 132 71 99 89 156 102 141 156 98 166L33 181 20 123ZM56 59 61 86Q91 78 79 60L73 56ZM69 113 75 141Q107 135 96 116L87 110Z" />
+    <path fill="var(--rose)" d="M137 60 181 54 182 115Q185 140 201 124L202 112 202 53 240 47 245 162 210 164 207 153C181 182 144 170 142 128Z" />
+    <path fill="var(--periwinkle)" d="M250 53 271 51 270 17 310 20 309 51 328 49 327 82 307 84 305 117Q309 130 330 118L339 150C302 168 264 161 266 121L269 85 251 85Z" />
+    <path fill="var(--peach)" d="M337 44 348 42 343 14 383 3 387 39 409 36 413 68 391 71 397 111Q398 122 417 109L430 137C396 165 362 155 359 121L351 75 338 78Z" />
+    <!-- The original o, punched and sewn with a slightly crooked cross-stitch. -->
+    <g transform="translate(48 0) scale(.89 1)">
+      <path fill="var(--violet)" d="M418 94C413 62 439 37 469 36L483 37Q530 47 526 98C524 132 499 154 467 151Q421 146 418 94Z" />
+      <path fill="var(--violet-rim)" fill-rule="evenodd" d="M432 94C428 35 518 36 513 97 509 154 431 151 432 94ZM436 96C438 144 508 148 508 95 510 45 435 42 436 96Z" />
+      <g fill="var(--paper)" transform="translate(472 94) rotate(-19)">
+        <path d="M-24-15C-24-28-6-27-6-15S-24-4-24-15ZM7-15C6-27 24-28 24-15S6-3 7-15ZM-24 15C-25 4-6 2-6 15S-23 27-24 15ZM6 15C6 3 24 3 24 15S6 28 6 15Z" />
+        <path d="M-17-13-13-17 17 14 13 18ZM-17 13 14-17 17-13-14 18Z" />
+      </g>
+    </g>
+    <path fill="var(--mint)" d="M538 43 574 45 572 58Q588 38 615 45C650 51 637 95 636 117L633 158 592 154 597 95Q597 72 579 85L575 100 573 152 530 149Z" transform="translate(166 0) scale(.67 1)" />
+  </svg>
+  <svg viewBox="0 0 410 184" aria-hidden="true">
+    <path fill="var(--rose)" d="M10 52 49 45 57 102 75 56 106 56 113 103 130 48 164 61 124 161 91 157 81 116 63 156 26 155Z" />
+    <path fill="var(--periwinkle)" fill-rule="evenodd" d="M162 108Q164 52 219 51C253 50 273 80 264 124L198 119Q201 144 246 129L256 157C214 180 159 164 162 108ZM201 95 230 96C230 76 206 71 201 95Z" />
+    <path fill="var(--peach)" d="M285 12 328 16 310 169 270 164 279 77Z" />
+    <path fill="var(--lilac)" d="M365 18 407 29 375 180 330 171 349 90Z" />
+  </svg>
+</h1>
+
+<style>
+  h1 {
+    position: relative;
+    width: min(75vw, 120svh);
+    font-size: 0;
+    margin: max(60px, 7svh) auto 0;
+    display: flex;
+    align-items: end;
+    filter: url(#cut-edge);
+  }
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  svg {
+    width: 59%;
+    overflow: visible;
+    flex: none;
+  }
+  svg + svg {
+    width: 41%;
+  }
+  @media (max-aspect-ratio: 13/10) {
+    h1 {
+      margin-top: 12svh;
+      width: 84vw;
     }
-  </g>
-</svg>
+  }
+  @media (max-aspect-ratio: 4/5) {
+    h1 {
+      display: block;
+      width: min(79vw, 43svh);
+      margin-top: max(64px, 9svh);
+    }
+    svg {
+      width: 100%;
+    }
+    svg + svg {
+      display: block;
+      width: 69.49%;
+      margin: -1% auto 0;
+    }
+  }
+</style>

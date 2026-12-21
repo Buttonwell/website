@@ -5,8 +5,8 @@ interface Props {
   title?: string;
 }
 const { title = `${site.name} — ${site.tagline}` } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL("/og.png", site.url).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og.png?v=buttonwell", Astro.site).href;
 ---
 
 <!doctype html>
@@ -14,7 +14,10 @@ const ogImage = new URL("/og.png", site.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fff0c7" />
+    <meta name="author" content={site.founder.name} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=buttonwell" />
+    <link rel="preload" href="/fonts/karla-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     <title>{title}</title>
     <meta name="description" content={site.description} />
@@ -27,7 +30,7 @@ const ogImage = new URL("/og.png", site.url).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Snowy Bagel — small apps for real life." />
+    <meta property="og:image:alt" content="Buttonwell. Nori and Kimchi chase a purple button and its pink thread." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
@@ -36,6 +39,31 @@ const ogImage = new URL("/og.png", site.url).href;
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: Karla;
+    src: url("/fonts/karla-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  :root {
+    --paper: #fff0c7;
+    --ink: #172539;
+    --yellow: #ffb703;
+    --lilac: oklch(0.667 0.14 301);
+    --rose: oklch(0.728 0.14 356);
+    --periwinkle: oklch(0.69 0.109 271);
+    --peach: oklch(0.751 0.123 40);
+    --mint: oklch(0.711 0.09 169);
+    --violet: oklch(0.566 0.184 301);
+    --violet-rim: oklch(0.44 0.156 301);
+    --violet-edge: oklch(0.399 0.123 301);
+    --plum: oklch(0.365 0.074 308);
+    --raspberry: oklch(0.553 0.182 355);
+  }
+  ::selection {
+    background: var(--yellow);
+    color: var(--ink);
+  }
   *,
   *::before,
   *::after {
@@ -48,8 +76,10 @@ const ogImage = new URL("/og.png", site.url).href;
   }
   body {
     margin: 0;
+    background: var(--paper);
+    color: var(--plum);
+    font: 700 1rem/1.25 Karla, sans-serif;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
   h1,
   h2,

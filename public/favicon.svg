@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .ring { stroke: #111; } .seed { fill: #fff; }
-    @media (prefers-color-scheme: dark) { .ring { stroke: #fff; } .seed { fill: #111; } }
-  </style>
-  <circle class="ring" cx="50" cy="50" r="33" fill="none" stroke-width="30"/>
-  <g class="seed">
-    <ellipse cx="50" cy="15" rx="3.6" ry="1.8"/>
-    <ellipse cx="33" cy="20" rx="3.6" ry="1.8" transform="rotate(-32 33 20)"/>
-    <ellipse cx="67" cy="20" rx="3.6" ry="1.8" transform="rotate(32 67 20)"/>
-    <ellipse cx="21" cy="33" rx="3.6" ry="1.8" transform="rotate(-58 21 33)"/>
-    <ellipse cx="79" cy="33" rx="3.6" ry="1.8" transform="rotate(58 79 33)"/>
-    <ellipse cx="15" cy="48" rx="3.6" ry="1.8" transform="rotate(-84 15 48)"/>
-    <ellipse cx="85" cy="48" rx="3.6" ry="1.8" transform="rotate(84 85 48)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path fill="#8a54cf" d="M.6 16C-.7-4.1 31.6-5 31.5 16 31 36.3.8 36.5.6 16Z"/>
+  <path fill="none" stroke="#633699" stroke-width="1.7" d="M4.3 16C3.6 1 28.2.1 27.7 16 27.2 31.2 4 31.7 4.3 16Z"/>
+  <g fill="#fff0c7" transform="rotate(-19 16 16)">
+    <circle cx="12" cy="12" r="2.6"/>
+    <circle cx="20" cy="12" r="2.6"/>
+    <circle cx="12" cy="20" r="2.6"/>
+    <circle cx="20" cy="20" r="2.6"/>
+    <path d="m12 12 8 8m-8 0 8-8" fill="none" stroke="#fff0c7" stroke-width="1.7"/>
   </g>
 </svg>
