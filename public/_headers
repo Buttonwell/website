@@ -1,0 +1,3 @@
+# Keep the homepage free of scripts injected at the edge.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
