@@ -1,14 +1,24 @@
 {
-  "name": "snowybagel",
+  "name": "buttonwell",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "deploy": "npm run build && alchemy deploy --stage prod",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.3.3"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@effect/platform-node": "4.2.1",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1"
+  },
+  "overrides": {
+    "effect": "$effect"
   }
 }

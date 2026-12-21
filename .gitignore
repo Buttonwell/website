@@ -3,6 +3,10 @@ dist/
 # generated types
 .astro/
 
+# deployment
+.alchemy/
+.wrangler/
+
 # dependencies
 node_modules/
 
